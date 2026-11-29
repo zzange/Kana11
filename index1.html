@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일본어 기초 10분 마스터</title>
+<style>
+:root{--bg:#fdf5e6;--card:#fffdf7;--ink:#3d3328;--sub:#8c7b66;--pri:#f2a38a;--pri2:#ffe3d6;--mint:#cdebdc;--line:#eadcc3;--ok:#4fa87d;--bad:#e1706a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231e18;--card:#2e2820;--ink:#f4ebdc;--sub:#b5a68e;--pri:#e8957a;--pri2:#4b3429;--mint:#2f5446;--line:#473e32}}
+:root[data-theme="dark"]{--bg:#231e18;--card:#2e2820;--ink:#f4ebdc;--sub:#b5a68e;--pri:#e8957a;--pri2:#4b3429;--mint:#2f5446;--line:#473e32}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Hiragino Sans","Yu Gothic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;padding:12px 14px 96px}
+h1{font-size:19px;margin:4px 0 10px;text-align:center}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;margin-bottom:10px}
+button,select{font:inherit;color:var(--ink);cursor:pointer}
+.btn,.sm{background:var(--pri);color:#3d2418;border:0;border-radius:16px;padding:12px 18px;font-weight:700;font-size:15px}
+.sm{padding:8px 12px;font-size:13px;border-radius:12px}
+.gh{background:var(--pri2);color:var(--ink)}
+.timer{display:flex;align-items:center;gap:8px}
+#tm{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;flex:1}
+.pg{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+#pgb{height:100%;width:0;background:linear-gradient(90deg,#f7b99f,#9fd8bb);border-radius:9px;transition:width .4s}
+.cap{font-size:12.5px;color:var(--sub);margin-top:5px}
+.stg{display:flex;gap:8px;margin-top:10px}
+select{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:9px}
+.stg button{width:44px;border:0;border-radius:14px;background:var(--pri2);font-size:16px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);z-index:5;max-width:560px;margin:0 auto}
+.tabs button{flex:1;border:0;border-radius:14px;padding:10px 2px;background:transparent;font-size:13px;font-weight:700;color:var(--sub)}
+.tabs button.on{background:var(--pri);color:#3d2418}
+section{display:none}section.on{display:block}
+.scene{perspective:900px;height:300px}
+.card{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--line);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center}
+.bk{transform:rotateY(180deg);background:var(--mint)}
+.big{font-size:110px;line-height:1.1;font-weight:700}
+.ko{font-size:46px;font-weight:800}.ro{font-size:20px;color:var(--sub)}.wd{font-size:28px;font-weight:700}.mn{font-size:15px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.nav button{border:0;border-radius:14px;background:var(--pri2);width:56px;height:44px;font-size:18px}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--pri)}
+.chips{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.chips button{width:52px;height:52px;border:2px solid var(--line);background:var(--card);border-radius:16px;font-size:26px;font-weight:700}
+.chips button.on{background:var(--pri);border-color:var(--pri)}
+.pad{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto;background:#fffdf6;border-radius:22px;border:2px solid var(--line);overflow:hidden}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad canvas{touch-action:none;cursor:crosshair}
+.ap{fill:none;stroke:#e8553d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;align-items:center}
+.col{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);padding:0}.col.on{border-color:var(--ink)}
+.q .big{font-size:84px;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:16px 6px;font-size:17px;font-weight:700}
+.opt.big2{font-size:38px}.opt.ok{background:#bfe8d1;border-color:var(--ok);color:#22402f}.opt.bad{background:#f8c9c5;border-color:var(--bad);color:#4a2220}
+.fb{text-align:center;font-weight:800;margin:12px 0;min-height:24px}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{flex:1;border:0;border-radius:12px;padding:9px;background:var(--pri2);font-weight:700}.seg button.on{background:var(--pri);color:#3d2418}
+.tb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.cell{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center}
+.cell b{font-size:26px}.cell i{font-style:normal;font-size:11px;color:var(--sub)}
+.lb{font-size:12px;color:var(--sub);margin:10px 0 4px}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translate(-50%,-140%);background:#3d3328;color:#fff;padding:12px 16px;border-radius:16px;font-size:14px;z-index:20;width:min(92%,420px);text-align:center;transition:transform .3s}
+#toast.on{transform:translate(-50%,0)}
+</style></head><body>
+<div id="toast"></div>
+<div id="app">
+<h1>🌸 일본어 기초 10분 마스터</h1>
+<div class="box">
+ <div class="timer"><div id="tm">10:00</div><button class="btn" id="ts">▶ 시작</button><button class="btn gh" id="tr">↺</button></div>
+ <div class="pg"><div id="pgb"></div></div><div class="cap" id="pgt"></div>
+ <div class="stg"><button id="pv">◀</button><select id="sel"></select><button id="nx">▶</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="cap" id="stl"></span><button class="sm gh" id="dn"></button></div>
+</div>
+<section id="s-fc" class="on"><div id="fc"></div></section>
+<section id="s-wr"><div class="box">
+ <div class="chips" id="wc"></div>
+ <div class="pad"><svg id="gd" viewBox="0 0 100 100"></svg><canvas id="cv" width="600" height="600"></canvas></div>
+ <div class="ctl"><button class="sm" data-a="anim">▶ 획순 애니메이션 보기</button><button class="sm gh" data-a="hint" id="hb"></button></div>
+ <div class="ctl"><button class="col on" style="background:#222" data-a="col" data-v="#222"></button><button class="col" style="background:#2f6fe0" data-a="col" data-v="#2f6fe0"></button><button class="col" style="background:#e03a3a" data-a="col" data-v="#e03a3a"></button>
+ <input type="range" id="wd" min="2" max="14" value="6" aria-label="펜 굵기"></div>
+ <div class="ctl"><button class="sm gh" data-a="clr">🧹 지우기</button><button class="sm" data-a="wsay">🔊 발음 듣기</button></div>
+</div></section>
+<section id="s-qz"><div class="box q" id="qz"></div></section>
+<section id="s-tb"><div class="box" id="tbl"></div></section>
+</div>
+<nav class="tabs"><button data-t="fc" class="on">🃏 플래시카드</button><button data-t="wr">✏️ 손글씨</button><button data-t="qz">🎯 퀴즈</button><button data-t="tb">📋 글자표</button></nav>
+<script>
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const MSG="기기 무음 모드를 해제하거나 외부 브라우저(크롬/사파리)에서 열어주세요";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),5000)}
+/* ---- 데이터: 히라가나,로마자,한글,단어,뜻,카타카나단어,뜻 ---- */
+const M={};
+"あ,a,아,あめ,비,アイス,아이스크림;い,i,이,いぬ,개,インク,잉크;う,u,우,うみ,바다,ウイスキー,위스키;え,e,에,えき,역,エアコン,에어컨;お,o,오,おかね,돈,オレンジ,오렌지;か,ka,카,かさ,우산,カメラ,카메라;き,ki,키,き,나무,キウイ,키위;く,ku,쿠,くるま,자동차,クッキー,쿠키;け,ke,케,けさ,오늘 아침,ケーキ,케이크;こ,ko,코,こども,아이,コーヒー,커피;さ,sa,사,さかな,생선,サラダ,샐러드;し,shi,시,しお,소금,シャツ,셔츠;す,su,스,すし,초밥,スープ,수프;せ,se,세,せかい,세계,セーター,스웨터;そ,so,소,そら,하늘,ソファ,소파;た,ta,타,たまご,달걀,タクシー,택시;ち,chi,치,ちず,지도,チーズ,치즈;つ,tsu,츠,つくえ,책상,ツリー,트리;て,te,테,てがみ,편지,テレビ,텔레비전;と,to,토,とり,새,トマト,토마토;な,na,나,なつ,여름,ナイフ,나이프;に,ni,니,にく,고기,ニュース,뉴스;ぬ,nu,누,ぬの,천,ヌードル,국수;ね,ne,네,ねこ,고양이,ネクタイ,넥타이;の,no,노,のり,김,ノート,공책;は,ha,하,はな,꽃,ハンバーガー,햄버거;ひ,hi,히,ひと,사람,ヒーター,히터;ふ,fu,후,ふね,배,フォーク,포크;へ,he,헤,へや,방,ヘリコプター,헬리콥터;ほ,ho,호,ほし,별,ホテル,호텔;ま,ma,마,まど,창문,マスク,마스크;み,mi,미,みず,물,ミルク,우유;む,mu,무,むし,벌레,ムービー,영화;め,me,메,め,눈,メロン,멜론;も,mo,모,もり,숲,モデル,모델;や,ya,야,やま,산,ヤード,야드;ゆ,yu,유,ゆき,눈(雪),ユニフォーム,유니폼;よ,yo,요,よる,밤,ヨーグルト,요거트;ら,ra,라,らくだ,낙타,ラジオ,라디오;り,ri,리,りんご,사과,リボン,리본;る,ru,루,るす,부재중,ルール,규칙;れ,re,레,れもん,레몬,レモン,레몬;ろ,ro,로,ろうそく,양초,ロボット,로봇;わ,wa,와,わに,악어,ワイン,와인;を,wo,오,これを,이것을(조사),ヲ,조사 표기용(거의 안 쓰임);ん,n,응,ほん,책,ペン,펜;が,ga,가,がっこう,학교,ガム,껌;ぎ,gi,기,ぎんこう,은행,ギター,기타;ぐ,gu,구,ぐあい,상태,グラス,유리잔;げ,ge,게,げんき,건강,ゲーム,게임;ご,go,고,ごはん,밥,ゴルフ,골프;ざ,za,자,ざっし,잡지,ピザ,피자;じ,ji,지,じかん,시간,ジュース,주스;ず,zu,즈,ずっと,쭉,ズボン,바지;ぜ,ze,제,ぜんぶ,전부,ゼリー,젤리;ぞ,zo,조,ぞう,코끼리,ゾーン,존;だ,da,다,だれ,누구,ダンス,댄스;ぢ,ji,지,はなぢ,코피,チヂミ,부침개;づ,zu,즈,つづく,계속되다,ヅ,거의 안 쓰임;で,de,데,でんわ,전화,デザート,디저트;ど,do,도,どあ,문,ドア,문;ば,ba,바,ばら,장미,バナナ,바나나;び,bi,비,びょういん,병원,ビル,빌딩;ぶ,bu,부,ぶた,돼지,ブーツ,부츠;べ,be,베,べんとう,도시락,ベッド,침대;ぼ,bo,보,ぼうし,모자,ボール,공;ぱ,pa,파,ぱん,빵,パスタ,파스타;ぴ,pi,피,ぴあの,피아노,ピアノ,피아노;ぷ,pu,푸,ぷーる,수영장,プリン,푸딩;ぺ,pe,페,ぺん,펜,ペット,반려동물;ぽ,po,포,ぽすと,우체통,ポスト,우체통".split(";").forEach(r=>{const a=r.split(",");M[a[0]]=a.slice(1)});
+/* 획순: 100x100 좌표, 획은 | 로, 점은 공백으로 구분 (단순화된 시범) */
+const SM={};
+`あ=30,32 68,30|50,14 46,48 56,70 62,88|72,50 40,62 24,78 40,90 68,82 78,64 62,50;い=30,24 26,62 34,80 42,82|68,32 74,52 76,66;う=42,16 54,18|32,42 62,40 68,52 56,72 46,88;え=42,16 56,22|28,40 68,40 40,60 30,72 52,78 72,90;お=24,36 62,34|44,14 44,70 36,86 26,76 52,60 70,64 70,82 56,86|72,22 82,32;か=24,40 64,38 62,64 50,84|46,14 40,50 28,84|78,28 84,40;き=30,34 70,28|28,54 72,48|46,12 58,62|30,80 50,90 76,84;く=62,16 32,50 64,86;け=28,22 26,84|50,40 82,38|66,14 64,60 52,86;こ=28,28 68,28|26,70 48,88 76,82;さ=30,42 72,38|56,12 52,60|30,82 50,92 76,84;し=36,14 34,66 46,86 72,80;す=20,36 80,36|52,14 52,56 40,58 40,72 52,74 52,90;せ=20,38 82,38|60,14 58,68 74,84|36,20 36,60 46,80 78,76;そ=38,16 72,14 44,36 68,50 48,68 30,82 52,92 76,80;た=20,36 58,34|46,14 32,60 24,86|58,56 78,56|58,76 74,84;ち=28,34 70,30|52,12 46,52 72,52 74,72 58,88 40,78;つ=22,38 70,34 80,52 70,72 40,82;て=22,32 78,30 50,54 44,78 60,90;と=42,14 52,38|70,36 40,56 34,74 56,88 76,82;な=20,38 56,34|44,14 30,58 22,70|66,28 80,38|58,48 40,62 46,80 62,86 72,72 62,62;に=28,20 26,84|56,36 80,34|56,64 80,62;ぬ=32,16 38,58 30,86|28,40 64,36 76,52 56,76 44,70 40,76;ね=26,16 26,86|12,44 40,38 30,62|46,36 66,32 66,70 84,84;の=62,30 36,40 22,66 40,86 68,80 80,56 58,30 52,64;は=28,20 26,84|52,36 82,34|66,14 64,62 50,70 52,84 68,84;ひ=20,40 54,36 40,64 54,86 80,58;ふ=52,14 56,26|46,38 30,62 20,80|52,50 56,76 74,84|72,50 80,58;へ=14,62 38,34 86,74;ほ=28,20 26,84|52,30 82,28|52,52 82,50|66,12 64,66 52,84 70,88;ま=26,34 74,32|28,56 72,54|50,14 50,62 36,66 40,82 58,84 70,76;み=28,32 62,28 44,52 28,72 46,86 66,78 72,62|72,30 80,42;む=20,38 56,34|36,16 32,62 44,82 72,76|78,40 84,52;め=34,18 28,60 40,84 68,70|46,36 70,34 80,52 60,74 36,60;も=50,12 46,66 60,86 74,80|26,36 74,32|26,58 74,54;や=22,42 62,36 68,60 44,80|46,16 54,24|60,14 40,88;ゆ=32,22 28,68 44,82|52,14 54,86|34,56 72,46 82,62 64,78 40,68;よ=50,14 50,58 36,68 46,86 74,84|28,46 74,44;ら=42,14 54,22|30,40 66,38 40,56 28,70 44,86 70,82;り=30,22 28,62 44,74|70,14 70,52 56,84;る=34,24 70,22 38,48 66,56 74,76 50,88 32,78;れ=26,16 26,86|12,44 48,38 30,62|46,36 66,32 70,70 80,86;ろ=32,24 70,22 38,48 68,54 72,76 50,88 32,78;わ=26,16 26,86|12,44 44,36 28,60|46,38 70,40 78,60 60,78 48,72;を=36,18 68,16|58,26 38,40 64,50 38,64|40,60 48,86 74,84;ん=54,12 38,60 30,84|34,44 62,46 74,64 84,84;
+ア=24,26 76,26 70,44 42,78|52,26 30,82;イ=62,16 34,48|56,34 56,86;ウ=50,12 50,26|22,34 22,48|22,34 76,34 72,54 38,88;エ=34,28 66,28|50,28 50,76|22,78 78,78;オ=22,38 80,38|52,14 52,78 44,88|44,48 20,72;カ=24,38 76,38 74,76 62,86|50,14 44,50 28,80;キ=28,38 76,28|24,60 78,52|50,14 52,88;ク=56,14 32,44|46,28 78,28 70,60 30,86;ケ=44,14 24,46|36,36 80,36|60,36 60,62 36,88;コ=24,28 76,28 76,78|24,78 76,78;サ=22,44 78,44|36,24 36,56|64,24 64,56 46,86;シ=22,24 32,32|18,46 28,54|30,82 78,36;ス=24,26 76,26 56,50 30,84|50,58 78,84;セ=20,42 80,36 80,54|46,14 44,68 70,84;ソ=28,22 36,42|76,18 60,56 30,86;タ=56,14 32,44|44,28 78,28 70,60 32,86|44,52 64,64;チ=70,18 30,32|20,52 80,52|52,28 52,66 40,86;ツ=26,26 32,42|48,22 54,40|76,18 66,56 32,86;テ=34,22 66,22|22,48 78,48|52,48 50,70 38,88;ト=40,14 40,86|40,44 70,60;ナ=20,38 80,38|52,14 46,50 28,84;ニ=34,34 66,34|20,76 80,76;ヌ=24,26 76,26 58,50 28,82|50,54 78,84;ネ=48,12 54,22|20,38 80,38 48,60|52,40 52,86 44,90|32,56 20,76|66,56 82,76;ノ=64,16 50,56 28,86;ハ=40,28 20,76|62,34 78,76;ヒ=28,40 70,32|32,14 32,80 74,82;フ=24,28 76,28 70,50 36,80;ヘ=16,62 40,32 84,72;ホ=20,38 80,38|50,14 50,88 42,90|34,54 20,78|66,54 80,78;マ=24,26 76,26 50,52|46,50 76,82;ミ=32,22 64,34|28,48 68,60|22,76 76,88;ム=46,18 20,80 80,82|58,60 70,80;メ=70,22 36,82|26,40 76,76;モ=28,28 72,28|28,50 72,50|50,14 50,70 76,80;ヤ=22,46 76,34 70,58|44,14 60,88;ユ=26,36 66,36 62,76|20,76 80,76;ヨ=24,24 76,24 76,78|24,50 76,50|24,78 76,78;ラ=34,22 66,22|22,48 78,48 62,70 30,86;リ=36,18 36,60|68,16 66,60 54,84;ル=34,24 34,68 18,84|60,22 60,70 82,60;レ=34,16 34,80 72,60;ロ=26,26 26,76|26,26 74,26 74,76|26,76 74,76;ワ=38,14 38,30|24,32 76,32 72,56 36,86;ヲ=26,24 76,24|26,24 26,44 76,44 66,74 32,88;ン=24,26 36,36|28,84 76,40`.split(";").forEach(r=>{const[k,v]=r.trim().split("=");SM[k]=v.split("|").map(s=>s.split(" ").map(p=>p.split(",").map(Number)))});
+/* ---- 커리큘럼 30단계 ---- */
+const toK=h=>String.fromCharCode(h.charCodeAt(0)+96);
+const mk=h=>"がぎぐげござじずぜぞだぢづでどばびぶべぼ".includes(h)?1:"ぱぴぷぺぽ".includes(h)?2:0;
+const G=["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","やゆよ","らりるれろ","わをん"],GL="あかさたなはまやらわ",DL="がざだばぱ",DB=["かきくけこ","さしすせそ","たちつてと","はひふへほ","はひふへほ"];
+const SG=[];
+[0,1].forEach(k=>{const n=k?"가타카나":"히라가나",f=h=>k?toK(h):h;
+G.forEach((g,i)=>SG.push({k,gi:k*2,n:`${n} ${f(GL[i])}행`,c:[...g]}));
+DB.forEach((g,i)=>SG.push({k,gi:k*2+1,n:`${n} ${f(DL[i])}행 (${i<4?"탁음":"반탁음"})`,c:[...g].map(h=>String.fromCharCode(h.charCodeAt(0)+(i==4?2:1)))}))});
+const GN=["히라가나 기본(청음)","히라가나 탁음·반탁음","가타카나 기본(청음)","가타카나 탁음·반탁음"];
+/* ---- 상태 ---- */
+let done=[];try{done=JSON.parse(ls("jp10_done")||"[]")}catch(e){}
+const S={s:Math.min(29,+ls("jp10_stage")||0),tab:"fc",ci:0,flip:0,wc:0,hint:1,col:"#222",w:6,q:null,tbS:0,tbK:0};
+const cur=()=>SG[S.s].c,K=()=>SG[S.s].k,d=(h,k=K())=>k?toK(h):h,shuf=a=>[...a].sort(()=>Math.random()-.5);
+function saveD(){ls("jp10_done",JSON.stringify(done));ls("jp10_stage",S.s)}
+/* ---- 소리 ---- */
+let voices=[];function lv(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+try{lv();speechSynthesis.addEventListener("voiceschanged",lv)}catch(e){}
+function speak(text){
+ try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast(MSG);return}
+  ss.cancel();if(!voices.length)lv();
+  const u=new SpeechSynthesisUtterance(text),L=v=>v.lang.replace("_","-").toLowerCase();
+  const v=voices.find(v=>L(v)==="ja-jp")||voices.find(v=>L(v).startsWith("ja"));
+  if(v)u.voice=v;else toast(MSG);
+  u.lang="ja-JP";u.volume=1;u.rate=.85;u.pitch=1;
+  let ok=false;u.onstart=()=>ok=true;
+  u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")toast(MSG)};
+  ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking)toast(MSG)},2000);
+ }catch(e){toast(MSG)}}
+/* ---- 헤더/타이머 ---- */
+let tl=600,ti=null;
+function showT(){$("#tm").textContent=String(Math.floor(tl/60)).padStart(2,"0")+":"+String(tl%60).padStart(2,"0");$("#ts").textContent=ti?"⏸ 일시정지":"▶ 시작"}
+$("#ts").onclick=()=>{if(ti){clearInterval(ti);ti=null}else{if(tl<=0)tl=600;ti=setInterval(()=>{tl--;if(tl<=0){clearInterval(ti);ti=null;toast("🎉 10분 학습 완료! 오늘도 수고했어요")}showT()},1000)}showT()};
+$("#tr").onclick=()=>{clearInterval(ti);ti=null;tl=600;showT()};
+function head(){
+ $("#pgb").style.width=done.length/30*100+"%";$("#pgt").textContent=`전체 진도 ${done.length}/30단계 (${Math.round(done.length/30*100)}%)`;
+ const sel=$("#sel");sel.innerHTML="";GN.forEach((g,gi)=>{const og=document.createElement("optgroup");og.label=g;SG.forEach((s,i)=>{if(s.gi===gi){const o=document.createElement("option");o.value=i;o.textContent=`${i+1}단계 · ${s.n}${done.includes(i)?" ✓":""}`;og.appendChild(o)}});sel.appendChild(og)});sel.value=S.s;
+ $("#stl").textContent=`오늘의 글자: ${cur().map(h=>d(h)).join(" ")}`;$("#dn").textContent=done.includes(S.s)?"✅ 완료됨":"☐ 완료 체크";showT()}
+$("#sel").onchange=e=>go(+e.target.value);$("#pv").onclick=()=>go(S.s-1);$("#nx").onclick=()=>go(S.s+1);
+$("#dn").onclick=()=>{done.includes(S.s)?done=done.filter(x=>x!==S.s):done.push(S.s);saveD();head()};
+function go(i){S.s=Math.max(0,Math.min(29,i));S.ci=0;S.flip=0;S.wc=0;S.q=null;saveD();all()}
+/* ---- 플래시카드 ---- */
+function fc(){const h=cur()[S.ci],m=M[h],k=K();
+ $("#fc").innerHTML=`<div class="scene"><div class="card ${S.flip?"flip":""}" data-a="flip"><div class="face"><div class="big">${d(h)}</div><button class="btn" data-a="say">🔊 발음 듣기</button><small class="cap">카드를 탭하면 뒤집혀요</small></div><div class="face bk"><div class="ko">${m[1]}</div><div class="ro">${m[0]}</div><div class="wd">${k?m[4]:m[2]}</div><div class="mn">${k?m[5]:m[3]}</div><button class="btn" data-a="sayw">🔊 단어 발음 듣기</button></div></div></div><div class="nav"><button data-a="cp">◀</button><div class="dots">${cur().map((_,i)=>`<i class="${i==S.ci?"on":""}"></i>`).join("")}</div><button data-a="cn">▶</button></div>`}
+/* ---- 손글씨·획순 ---- */
+function strokes(h,k){const m=mk(h),b=String.fromCharCode(h.charCodeAt(0)-m);let a=(SM[k?toK(b):b]||[]).map(s=>m?s.map(([x,y])=>[x*.88,100-(100-y)*.88]):s);
+ if(m==1)a=a.concat([[[74,10],[80,22]],[[86,8],[92,20]]]);
+ if(m==2)a.push([...Array(9)].map((_,i)=>[84+7*Math.cos(i*Math.PI/4-Math.PI/2),16+7*Math.sin(i*Math.PI/4-Math.PI/2)]));return a}
+function sm(p){if(p.length<3)return"M"+p.map(q=>q.join(" ")).join("L");let s=`M${p[0].join(" ")}`;for(let i=1;i<p.length-1;i++){const e=i==p.length-2?p[i+1]:[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];s+=`Q${p[i].join(" ")} ${e.join(" ")}`}return s}
+const wh=()=>cur()[S.wc];
+function wr(){
+ $("#wc").innerHTML=cur().map((h,i)=>`<button class="${i==S.wc?"on":""}" data-a="wch" data-v="${i}">${d(h)}</button>`).join("");
+ const h=wh(),st=strokes(h,K());let g=`<rect x="1" y="1" width="98" height="98" rx="5" fill="none" stroke="#d9c9a8" stroke-width="1"/><path d="M50 2V98M2 50H98" stroke="#d9c9a8" stroke-width=".8" stroke-dasharray="3 3"/><text x="50" y="76" text-anchor="middle" font-size="80" fill="#8a6f4d" opacity=".13" font-family="'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif">${d(h)}</text>`;
+ if(S.hint)st.forEach((s,i)=>{const p=s[s.length-1],q=s[s.length-2]||s[0],a=Math.atan2(p[1]-q[1],p[0]-q[0]),c=Math.cos(a),n=Math.sin(a);
+  g+=`<path d="${sm(s)}" fill="none" stroke="#e07a5f" stroke-width="1.4" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><polygon points="${p[0]+c*3.5},${p[1]+n*3.5} ${p[0]-c*1-n*2.8},${p[1]-n*1+c*2.8} ${p[0]-c*1+n*2.8},${p[1]-n*1-c*2.8}" fill="#e07a5f"/><circle cx="${s[0][0]}" cy="${s[0][1]}" r="3.8" fill="#e8553d"/><text x="${s[0][0]}" y="${s[0][1]+1.9}" text-anchor="middle" font-size="5.2" font-weight="700" fill="#fff">${i+1}</text>`});
+ $("#gd").innerHTML=g+'<g id="an"></g>';$("#hb").textContent=S.hint?"획순 번호 힌트 ON":"획순 번호 힌트 OFF";cl()}
+let at=[];
+function anim(){at.forEach(clearTimeout);at=[];const g=$("#an");g.innerHTML="";strokes(wh(),K()).forEach((s,i)=>at.push(setTimeout(()=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",sm(s));p.setAttribute("pathLength","1");p.setAttribute("class","ap");g.appendChild(p);p.getBoundingClientRect();p.style.transition="stroke-dashoffset .7s ease";p.style.strokeDashoffset=0},i*900)))}
+const cv=$("#cv"),cx=cv.getContext("2d");let dr=false,lp;
+function cl(){cx.clearRect(0,0,600,600)}
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]};
+function seg(a,b){cx.strokeStyle=cx.fillStyle=S.col;cx.lineWidth=S.w*2;cx.lineCap=cx.lineJoin="round";cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();dr=true;lp=pt(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}seg(lp,[lp[0]+.01,lp[1]])});
+cv.addEventListener("pointermove",e=>{if(!dr)return;e.preventDefault();const p=pt(e);seg(lp,p);lp=p});
+["pointerup","pointercancel","pointerleave"].forEach(v=>cv.addEventListener(v,()=>dr=false));
+$("#wd").oninput=e=>S.w=+e.target.value;
+/* ---- 퀴즈 ---- */
+function opts(h){const dk=mk(h)>0,o=[h];for(const x of shuf(Object.keys(M))){if(o.length>=4)break;if((mk(x)>0)!=dk||o.some(y=>M[y][1]===M[x][1]))continue;o.push(x)}return shuf(o)}
+function qnew(){let a=[];while(a.length<5)a=a.concat(shuf(cur()));S.q={l:a.slice(0,5).map((h,i)=>({h,t:i%2,o:opts(h)})),i:0,sc:0,sel:null}}
+function qz(){if(!S.q)qnew();const q=S.q,el=$("#qz");
+ if(q.i>=5){const m=q.sc==5?"완벽해요! 🎉 최고예요!":q.sc>=3?"잘했어요! 👏 조금만 더 연습해요!":"괜찮아요! 💪 플래시카드로 다시 복습해봐요!";
+  el.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${q.sc}/5</div><p style="font-size:18px;font-weight:700">${m}</p><p class="cap">✅ ${S.s+1}단계 학습 완료 처리됐어요</p><div class="ctl"><button class="btn gh" data-a="qre">다시 풀기</button>${S.s<29?'<button class="btn" data-a="qnx">다음 단계 ▶</button>':""}</div></div>`;return}
+ const x=q.l[q.i],m=M[x.h],c=x.o.map(o=>{const cls=q.sel?(o===x.h?" ok":o===q.sel?" bad":""):"";return x.t?`<button class="opt big2${cls}" data-a="qa" data-v="${o}" ${q.sel?"disabled":""}>${d(o)}</button>`:`<button class="opt${cls}" data-a="qa" data-v="${o}" ${q.sel?"disabled":""}>${M[o][1]} (${M[o][0]})</button>`}).join("");
+ el.innerHTML=`<div class="cap" style="text-align:center">문제 ${q.i+1}/5 · 점수 ${q.sc}</div>${x.t?'<div style="text-align:center;margin:12px 0"><button class="btn" data-a="qsay">🔊 소리 듣고 글자 고르기</button></div>':`<div class="big">${d(x.h)}</div><p style="text-align:center;margin:0">발음은?</p>`}<div class="opts">${c}</div><div class="fb">${q.sel?(q.sel===x.h?"⭕ 정답이에요!":`❌ 오답! 정답은 ${x.t?d(x.h):m[1]+" ("+m[0]+")"}`):""}</div>${q.sel?`<div class="ctl"><button class="btn" data-a="qn">${q.i<4?"다음 문제":"결과 보기"}</button></div>`:""}`}
+/* ---- 글자표 ---- */
+function tb(){const k=S.tbS,dk=S.tbK;let rows=[];
+ if(!dk){G.forEach((g,i)=>{const a=[...g];rows.push(i==7?[a[0],"",a[1],"",a[2]]:i==9?[a[0],"","","",a[1]]:a)});rows.push(["ん","","","",""].map((x,i)=>i?x:"ん"));rows[9][4]="を";rows[9][0]="わ";rows.pop();rows.push(["ん","","","",""])}
+ else DB.forEach((g,i)=>rows.push([...g].map(h=>String.fromCharCode(h.charCodeAt(0)+(i==4?2:1)))));
+ if(!dk)rows=rows.filter(r=>r.some(x=>x));
+ $("#tbl").innerHTML=`<div class="seg"><button class="${!k?"on":""}" data-a="ts" data-v="0">히라가나</button><button class="${k?"on":""}" data-a="ts" data-v="1">가타카나</button></div><div class="seg"><button class="${!dk?"on":""}" data-a="tk" data-v="0">청음</button><button class="${dk?"on":""}" data-a="tk" data-v="1">탁음·반탁음</button></div><div class="cap" style="margin-bottom:8px">글자를 누르면 일본어 발음이 재생돼요</div><div class="tb">${rows.map(r=>r.map(h=>h?`<button class="cell" data-a="tsay" data-v="${d(h,k)}"><b>${d(h,k)}</b><i>${M[h][0]}</i></button>`:"<span></span>").join("")).join("")}</div>`}
+/* ---- 이벤트 ---- */
+function all(){head();fc();wr();qz();tb()}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-t]");if(t){S.tab=t.dataset.t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===t));["fc","wr","qz","tb"].forEach(n=>$("#s-"+n).classList.toggle("on",n===S.tab));window.scrollTo(0,0);return}
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,h=cur()[S.ci],n=cur().length;
+ if(a==="flip"){S.flip^=1;fc()}
+ else if(a==="say")speak(d(h));
+ else if(a==="sayw")speak(K()?M[h][4]:M[h][2]);
+ else if(a==="cp"||a==="cn"){S.ci=(S.ci+(a==="cn"?1:n-1))%n;S.flip=0;fc()}
+ else if(a==="wch"){S.wc=+v;wr()}
+ else if(a==="anim")anim();
+ else if(a==="hint"){S.hint^=1;wr()}
+ else if(a==="col"){S.col=v;document.querySelectorAll(".col").forEach(c=>c.classList.toggle("on",c===b))}
+ else if(a==="clr")cl();
+ else if(a==="wsay")speak(d(wh()));
+ else if(a==="qsay")speak(d(S.q.l[S.q.i].h));
+ else if(a==="qa"){S.q.sel=v;if(v===S.q.l[S.q.i].h)S.q.sc++;qz()}
+ else if(a==="qn"){S.q.i++;S.q.sel=null;if(S.q.i>=5&&!done.includes(S.s)){done.push(S.s);saveD();head()}qz()}
+ else if(a==="qre"){S.q=null;qz()}
+ else if(a==="qnx")go(S.s+1);
+ else if(a==="ts"){S.tbS=+v;tb()}
+ else if(a==="tk"){S.tbK=+v;tb()}
+ else if(a==="tsay")speak(v)});
+all();
+</script></body></html>
